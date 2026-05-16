@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Time Sheet Setup</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="auth-locked">
+    <section class="auth-panel" aria-label="Authentication">
+      <div>
+        <strong>Crew Time Sheet</strong>
+        <span id="auth-user">Sign in with Google to continue.</span>
+      </div>
+      <button id="sign-in" type="button">Sign in with Google</button>
+      <button id="sign-out" type="button" hidden>Sign out</button>
+    </section>
+
+    <main class="app-shell">
+      <section class="topbar" aria-label="Setup details">
+        <div>
+          <p class="eyebrow">Crew time sheet</p>
+          <h1>Setup Lists</h1>
+        </div>
+        <div class="setup-actions">
+          <a class="button-link" href="index.html">Back to time sheet</a>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="Setup navigation">
+        <button class="setup-tab primary" type="button" data-section="crew">Crew members</button>
+        <button class="setup-tab" type="button" data-section="jobs">Job numbers</button>
+        <button class="setup-tab" type="button" data-section="labor">Labor codes</button>
+      </section>
+
+      <section id="crew-section" class="job-library setup-section" aria-label="Crew members">
+        <div class="job-library-head">
+          <div>
+            <p class="section-label">Crew members</p>
+            <strong><span id="crew-member-count">0</span> workers</strong>
+          </div>
+          <div class="job-entry crew-entry">
+            <label>
+              First name
+              <input id="new-crew-first-name" type="text" placeholder="Alex">
+            </label>
+            <label>
+              Last name
+              <input id="new-crew-last-name" type="text" placeholder="Rivera">
+            </label>
+            <label>
+              Role
+              <input id="new-crew-role" type="text" placeholder="Lead">
+            </label>
+            <label>
+              Email
+              <input id="new-crew-email" type="email" placeholder="alex@example.com">
+            </label>
+            <label>
+              Cell phone
+              <input id="new-crew-cell" type="tel" placeholder="555-123-4567">
+            </label>
+            <button id="save-crew-member" type="button">Save worker</button>
+          </div>
+        </div>
+        <div class="job-list-wrap">
+          <table class="job-list">
+            <thead>
+              <tr>
+                <th scope="col">Worker</th>
+                <th scope="col">Role</th>
+                <th scope="col">Email</th>
+                <th scope="col">Cell phone</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="crew-member-list-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="jobs-section" class="job-library setup-section" aria-label="Job lookup" hidden>
+        <div class="job-library-head">
+          <div>
+            <p class="section-label">Job lookup</p>
+            <strong><span id="job-count">0</span> jobs</strong>
+          </div>
+          <div class="job-entry">
+            <label>
+              Job #
+              <input id="new-job-number" type="text" placeholder="J1042">
+            </label>
+            <label>
+              Street, town, or keywords
+              <input id="new-job-keywords" type="text" placeholder="Main Street, Springfield">
+            </label>
+            <button id="save-job" type="button">Save job</button>
+          </div>
+        </div>
+        <div class="job-list-wrap">
+          <table class="job-list">
+            <thead>
+              <tr>
+                <th scope="col">Job #</th>
+                <th scope="col">Street, town, or keywords</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="job-list-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="labor-section" class="job-library setup-section" aria-label="Labor code lookup" hidden>
+        <div class="job-library-head">
+          <div>
+            <p class="section-label">Labor code lookup</p>
+            <strong><span id="labor-code-count">0</span> codes</strong>
+          </div>
+          <div class="job-entry">
+            <label>
+              Labor code
+              <input id="new-labor-code" type="text" placeholder="101">
+            </label>
+            <label>
+              Description or keywords
+              <input id="new-labor-keywords" type="text" placeholder="Framing, prep, concrete">
+            </label>
+            <button id="save-labor-code" type="button">Save code</button>
+          </div>
+        </div>
+        <div class="job-list-wrap">
+          <table class="job-list">
+            <thead>
+              <tr>
+                <th scope="col">Labor code</th>
+                <th scope="col">Description or keywords</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="labor-code-list-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="setup.js"></script>
+  </body>
+</html>

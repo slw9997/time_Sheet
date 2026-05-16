@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Crew Weekly Time Sheet</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="auth-locked">
+    <section class="auth-panel" aria-label="Authentication">
+      <div>
+        <strong>Crew Time Sheet</strong>
+        <span id="auth-user">Sign in with Google to continue.</span>
+      </div>
+      <button id="sign-in" type="button">Sign in with Google</button>
+      <button id="sign-out" type="button" hidden>Sign out</button>
+    </section>
+
+    <main class="app-shell">
+      <section class="topbar" aria-label="Time sheet details">
+        <div>
+          <p class="eyebrow">Crew time sheet</p>
+          <h1>Weekly Crew Hours</h1>
+          <div class="heading-meta">
+            <p class="week-heading">Week # <span id="week-number-heading">--</span></p>
+            <label class="submitted-heading">
+              Submitted by
+              <select id="submitted-by"></select>
+            </label>
+          </div>
+        </div>
+        <div class="week-controls">
+          <label>
+            Week starting
+            <input id="week-start" type="date" min="2000-01-03" step="7">
+          </label>
+          <label>
+            Week ending
+            <input id="week-end" type="date" min="2000-01-09" step="7">
+          </label>
+          <label>
+            Week #
+            <input id="week-number" type="text" readonly>
+          </label>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="Time sheet actions">
+        <button id="add-sheet-worker" type="button" class="primary">
+          <span aria-hidden="true">+</span>
+          Add crew member to time sheet
+        </button>
+        <button id="open-setup" type="button">
+          <span aria-hidden="true">S</span>
+          Setup lists
+        </button>
+        <button id="view-output" type="button">
+          <span aria-hidden="true">O</span>
+          Output
+        </button>
+        <button id="export-csv" type="button">
+          <span aria-hidden="true">CSV</span>
+          Export
+        </button>
+        <button id="print-sheet" type="button">
+          <span aria-hidden="true">P</span>
+          Print
+        </button>
+        <button id="clear-sheet" type="button" class="danger">
+          <span aria-hidden="true">X</span>
+          Clear
+        </button>
+      </section>
+
+      <section class="summary-grid" aria-label="Weekly totals">
+        <article>
+          <span>Crew members</span>
+          <strong id="crew-count">0</strong>
+        </article>
+        <article>
+          <span>Hours worked</span>
+          <strong id="worked-hours">0.00</strong>
+        </article>
+        <article>
+          <span>Drive time</span>
+          <strong id="drive-hours">0.00</strong>
+        </article>
+        <article>
+          <span>Overtime hours</span>
+          <strong id="overtime-hours">0.00</strong>
+        </article>
+        <article>
+          <span>Total time</span>
+          <strong id="total-hours">0.00</strong>
+        </article>
+        <article>
+          <span>Subpay total</span>
+          <strong id="subpay-total">$0.00</strong>
+        </article>
+      </section>
+
+      <section class="sheet-panel" aria-label="Weekly time sheet">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Worker</th>
+                <th scope="col">Role</th>
+                <th scope="col">Activity</th>
+                <th scope="col">Job #</th>
+                <th scope="col">Labor code</th>
+                <th scope="col">Subpay</th>
+                <th scope="col" data-day="0">Mon</th>
+                <th scope="col" data-day="1">Tue</th>
+                <th scope="col" data-day="2">Wed</th>
+                <th scope="col" data-day="3">Thu</th>
+                <th scope="col" data-day="4">Fri</th>
+                <th scope="col" data-day="5">Sat</th>
+                <th scope="col" data-day="6">Sun</th>
+                <th scope="col">Total</th>
+                <th scope="col" class="print-hidden">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="crew-body"></tbody>
+            <tfoot>
+              <tr>
+                <th scope="row" colspan="6">Daily totals</th>
+                <td id="day-total-0">0.00</td>
+                <td id="day-total-1">0.00</td>
+                <td id="day-total-2">0.00</td>
+                <td id="day-total-3">0.00</td>
+                <td id="day-total-4">0.00</td>
+                <td id="day-total-5">0.00</td>
+                <td id="day-total-6">0.00</td>
+                <td id="grand-total">0.00</td>
+                <td class="print-hidden"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <template id="worker-cell-template">
+      <td class="worker-cell">
+        <div class="worker-fields">
+          <label class="sr-only">Worker name</label>
+          <select class="worker-select" aria-label="Worker"></select>
+          <button class="small-button add-activity" type="button">Add line</button>
+        </div>
+      </td>
+      <td class="role-cell">
+        <div class="worker-fields">
+          <label class="sr-only">Role</label>
+          <input class="worker-role" type="text" placeholder="Role" readonly>
+          <button class="small-button danger remove-worker" type="button">Remove worker</button>
+        </div>
+      </td>
+    </template>
+
+    <template id="activity-row-template">
+      <tr>
+        <td>
+          <label class="sr-only">Activity</label>
+          <select class="activity-type" aria-label="Activity">
+            <option value="worked">Hours worked</option>
+            <option value="drive">Drive time</option>
+          </select>
+        </td>
+        <td class="job-lookup-cell">
+          <label class="sr-only">Job number</label>
+          <input class="job-number" type="text" placeholder="Search street, town, or job #" autocomplete="off" aria-label="Job number">
+          <div class="job-suggestions" hidden></div>
+        </td>
+        <td class="labor-lookup-cell">
+          <label class="sr-only">Labor code</label>
+          <input class="labor-code" type="text" placeholder="Search labor code" autocomplete="off" aria-label="Labor code">
+          <div class="labor-suggestions" hidden></div>
+        </td>
+        <td>
+          <label class="sr-only">Subpay</label>
+          <input class="subpay" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00">
+        </td>
+        <td><input class="hour-input" inputmode="decimal" type="number" min="0" max="24" step="0.25" aria-label="Monday hours"></td>
+        <td><input class="hour-input" inputmode="decimal" type="number" min="0" max="24" step="0.25" aria-label="Tuesday hours"></td>
+        <td><input class="hour-input" inputmode="decimal" type="number" min="0" max="24" step="0.25" aria-label="Wednesday hours"></td>
+        <td><input class="hour-input" inputmode="decimal" type="number" min="0" max="24" step="0.25" aria-label="Thursday hours"></td>
+        <td><input class="hour-input" inputmode="decimal" type="number" min="0" max="24" step="0.25" aria-label="Friday hours"></td>
+        <td><input class="hour-input" inputmode="decimal" type="number" min="0" max="24" step="0.25" aria-label="Saturday hours"></td>
+        <td><input class="hour-input" inputmode="decimal" type="number" min="0" max="24" step="0.25" aria-label="Sunday hours"></td>
+        <td class="row-total">0.00</td>
+        <td class="print-hidden">
+          <button class="icon-button remove-activity" type="button" aria-label="Remove activity line">X</button>
+        </td>
+      </tr>
+    </template>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

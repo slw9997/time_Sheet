@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Formatted Time Sheet Output</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="auth-locked">
+    <section class="auth-panel" aria-label="Authentication">
+      <div>
+        <strong>Crew Time Sheet</strong>
+        <span id="auth-user">Sign in with Google to continue.</span>
+      </div>
+      <button id="sign-in" type="button">Sign in with Google</button>
+      <button id="sign-out" type="button" hidden>Sign out</button>
+    </section>
+
+    <main class="app-shell output-shell">
+      <section class="topbar" aria-label="Formatted output details">
+        <div>
+          <p class="eyebrow">Formatted output</p>
+          <h1>Worker Blocks</h1>
+          <div class="heading-meta">
+            <p class="week-heading">Week # <span id="output-week-number-heading">--</span></p>
+            <label class="submitted-heading">
+              Submitted by
+              <input id="output-submitted-by" type="text" readonly>
+            </label>
+          </div>
+        </div>
+        <div class="week-controls">
+          <label>
+            Week starting
+            <input id="output-week" type="text" readonly>
+          </label>
+          <label>
+            Week ending
+            <input id="output-week-end" type="text" readonly>
+          </label>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="Output actions">
+        <a class="button-link primary" href="index.html">Back to time sheet</a>
+        <button id="print-output" type="button">
+          <span aria-hidden="true">P</span>
+          Print
+        </button>
+      </section>
+
+      <section class="output-panel" aria-label="Formatted time sheet">
+        <div class="output-head">
+          <p class="section-label">Formatted output</p>
+          <strong id="output-worker-count">0 workers</strong>
+        </div>
+        <div class="table-wrap">
+          <table class="output-table">
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Type</th>
+                <th scope="col" data-output-day="0">Mon</th>
+                <th scope="col" data-output-day="1">Tue</th>
+                <th scope="col" data-output-day="2">Wed</th>
+                <th scope="col" data-output-day="3">Thu</th>
+                <th scope="col" data-output-day="4">Fri</th>
+                <th scope="col" data-output-day="5">Sat</th>
+                <th scope="col" data-output-day="6">Sun</th>
+                <th scope="col">Total</th>
+                <th scope="col">Type</th>
+              </tr>
+            </thead>
+            <tbody id="formatted-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="output.js"></script>
+  </body>
+</html>
